@@ -1,0 +1,50 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- PyInstaller ---
+build/
+dist/
+*.manifest
+
+# Icon được sinh lại bằng `python tools/make_icon.py` nên không commit binary
+assets/icon.ico
+
+# --- Cấu hình cục bộ của app (mỗi máy mỗi khác) ---
+selphy_gui_settings.json
+
+# --- Ảnh của người dùng: đừng bao giờ đẩy lên repo ---
+anh_goc/
+anh_in/
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+*.bmp
+
+# ...trừ ảnh minh hoạ cho tài liệu
+!docs/
+!docs/**
+
+# --- Rác của editor / hệ điều hành ---
+.vscode/
+.idea/
+.kiro/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- File tạm khi thử nghiệm ---
+_*.py
+_*.ps1
+_*.bat
+_*.log
+*_tmp/
+*.bak
+* copy.py
