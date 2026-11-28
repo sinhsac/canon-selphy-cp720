@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canon SELPHY CP720 — Print Prep User &amp; CLI Guide</title>
+  <meta name="description" content="Complete user and CLI guide for Canon SELPHY CP720 Photo Print Prep: exact 300 DPI sizing, overscan-safe borders, EXIF IFD1 thumbnails, and retro date stamps." />
+  <link rel="stylesheet" href="https://sinhsac.github.io/assets/shared.css" />
+  <script>
+    (function(){try{var t=localStorage.getItem("sinhsac-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+</head>
+<body data-page="guide" data-current-repo="canon-selphy-cp720">
+  <header id="site-header"></header>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar"></aside>
+
+    <main class="docs-main">
+      <div class="doc-hero">
+        <div class="doc-breadcrumbs">
+          <a href="https://sinhsac.github.io/">sinhsac.github.io</a>
+          <span>/</span>
+          <span>canon-selphy-cp720</span>
+        </div>
+        <h1>Canon SELPHY CP720 · Photo Print Prep</h1>
+        <p class="doc-lead">
+          Batch photo resizing and print-preparation studio for the <strong>Canon SELPHY CP720</strong> dye-sublimation printer — exact 300 DPI pixel dimensions, overscan-safe &amp; Polaroid borders, legacy EXIF compliance, live GUI preview, and scriptable CLI.
+        </p>
+        <div class="doc-badges">
+          <span class="pill">Fixed 300 DPI</span>
+          <span class="pill">GUI + CLI</span>
+          <span class="pill">Portable Windows .EXE</span>
+          <span class="pill">Python 3.10+</span>
+          <span class="pill">MIT License</span>
+        </div>
+        <div class="doc-hero-actions">
+          <a class="btn btn-primary" href="https://github.com/sinhsac/canon-selphy-cp720/releases/latest" target="_blank" rel="noopener">Download SelphyCP720.exe ↗</a>
+          <a class="btn" href="https://github.com/sinhsac/canon-selphy-cp720" target="_blank" rel="noopener">GitHub Repository ↗</a>
+          <a class="btn" href="#cli-reference">CLI Reference ↓</a>
+        </div>
+      </div>
+
+      <article class="doc-article" id="doc-content">
+        <h2>Why Prepare Photos at Exact 300 DPI?</h2>
+        <p>
+          The Canon SELPHY CP720 prints at a <strong>fixed 300 DPI</strong>. Sending raw 24 MP camera images does not increase print sharpness — instead, the printer's 2006 hardware downscales the file internally with a coarse algorithm, softening details and slowing down transfer times.
+        </p>
+        <p>
+          This tool resizes every image to the exact pixel dimensions for your loaded paper using high-quality <strong>Lanczos resampling</strong> with gentle compensating sharpening (<code>UnsharpMask</code>), preserves CP720-compatible <strong>EXIF IFD1 thumbnails</strong> and standard Huffman JPEG tables, and lets you preview crops, borders, and retro date stamps before printing.
+        </p>
+
+        <h2>Quick Start</h2>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Windows Portable .EXE</h4>
+            <p>Download <code>SelphyCP720.exe</code> from <a href="https://github.com/sinhsac/canon-selphy-cp720/releases/latest" target="_blank" rel="noopener">Releases</a> and double-click to launch — zero Python installation needed.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Or Run via <code>start.bat</code></h4>
+            <p>Clone the repo on Windows and run <code>start.bat</code>. It detects Python 3.10+, installs dependencies automatically, and opens the GUI.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Linux / macOS / Manual</h4>
+            <p>Run <code>pip install -r requirements.txt</code> followed by <code>python selphy_gui.py</code> (or invoke the CLI directly).</p>
+          </div>
+        </div>
+
+        <h2>Desktop GUI Features</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>What It Does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Batch Import</strong></td><td>Add individual photos or whole folders with optional recursive subfolder scanning.</td></tr>
+            <tr><td><strong>Virtualized Grid</strong></td><td>Handles 5,000+ photos smoothly by rendering only visible tiles.</td></tr>
+            <tr><td><strong>Live Side-by-Side Preview</strong></td><td>Double-click any photo to compare original vs. print-ready output, with a green overlay showing the exact crop region.</td></tr>
+            <tr><td><strong>Resume-Safe Progress</strong></td><td>Exported photos are dimmed with a <code>✓</code> badge; re-running processes only remaining items.</td></tr>
+            <tr><td><strong>Paper Sizes</strong></td><td><strong>Postcard</strong> (<code>100×148 mm</code>), <strong>L-size</strong> (<code>89×127 mm</code>), and <strong>Card</strong> (<code>54×86 mm</code>).</td></tr>
+            <tr><td><strong>Borders &amp; Polaroid</strong></td><td>Built-in millimeter presets, custom margins, Polaroid thicker bottom edge, and custom border color picker.</td></tr>
+            <tr><td><strong>Auto-Saved Settings</strong></td><td>Saves preferences automatically to <code>selphy_gui_settings.json</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Choosing Border Width &amp; Printer Mode</h2>
+        <p>SELPHY borderless printing scales photos slightly larger than the paper and trims ~2 mm of overscan on each edge:</p>
+        <ul>
+          <li><strong>2 mm:</strong> Almost entirely trimmed away by overscan.</li>
+          <li><strong>4 mm (Recommended):</strong> Clean, balanced border that stays clearly visible.</li>
+          <li><strong>5–6 mm:</strong> Bold, classic framed-print look.</li>
+          <li><strong>Polaroid Style:</strong> <code>5 mm</code> on top/left/right edges and <code>14 mm</code> on the bottom edge.</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">Important: Switch the CP720 to "Bordered" Mode</div>
+          <p>Whenever you add white or Polaroid borders, make sure your CP720 printer is set to <strong>Bordered</strong> mode and that your selected <code>--size</code> matches the loaded paper cassette. Leaving the printer on <strong>Borderless</strong> will zoom and trim away the border you added.</p>
+        </div>
+
+        <h2>Retro Date Stamps</h2>
+        <p>
+          Choose from 4 date sources — <strong>EXIF Capture Date</strong>, <strong>File Created Date</strong>, <strong>File Modified Date</strong>, or <strong>Today</strong> — or imprint fixed custom text such as <code>Wedding 20/09/2026</code>. Stamps are rendered <em>after</em> resizing (for crisp typography) and <em>before</em> padding (so text stays inside the photo).
+        </p>
+
+        <table>
+          <thead>
+            <tr><th>Code</th><th>Meaning</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>%d</code></td><td>Day of month (01–31)</td><td><code>31</code></td></tr>
+            <tr><td><code>%m</code></td><td>Month (01–12)</td><td><code>12</code></td></tr>
+            <tr><td><code>%Y</code> / <code>%y</code></td><td>4-digit or 2-digit year</td><td><code>2026</code> / <code>26</code></td></tr>
+            <tr><td><code>%H</code> <code>%M</code></td><td>24-hour clock hour &amp; minute</td><td><code>18</code> <code>30</code></td></tr>
+            <tr><td><code>%b</code></td><td>Abbreviated month name</td><td><code>Dec</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="cli-reference">Command-Line Interface (CLI)</h2>
+        <p>Both the GUI and CLI call the exact same <code>render_for_print()</code> engine so batch scripts match previews pixel-for-pixel:</p>
+        <pre><code># Process an entire folder: Postcard size with 4 mm white border
+python resize_for_selphy_cp720.py ./photos/ -o ./print_ready/ --size postcard --padding 4
+
+# Keep the full photo (letterboxed, no crop) + Polaroid border
+python resize_for_selphy_cp720.py ./photos/ -o ./print_ready/ --no-crop --padding 5 --padding-bottom 14
+
+# Imprint file creation date in classic film amber
+python resize_for_selphy_cp720.py ./photos/ -o ./print_ready/ --padding 4 \
+  --date-stamp --date-source created --date-format "%d/%m/%Y"</code></pre>
+
+        <h3>Key CLI Options</h3>
+        <table>
+          <thead>
+            <tr><th>Option</th><th>Default</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--size</code></td><td><code>l</code></td><td><code>postcard</code> / <code>l</code> / <code>card</code> — must match loaded paper.</td></tr>
+            <tr><td><code>--padding</code></td><td><code>0</code></td><td>Border width in millimeters (<code>0</code> = full bleed).</td></tr>
+            <tr><td><code>--padding-bottom</code></td><td>same as <code>--padding</code></td><td>Independent bottom border width in mm (Polaroid layout).</td></tr>
+            <tr><td><code>--padding-color</code></td><td><code>white</code></td><td>CSS color name or hex code (e.g., <code>#F2EFE9</code>).</td></tr>
+            <tr><td><code>--no-crop</code></td><td>off</td><td>Letterbox entire photo instead of center-cropping to fill.</td></tr>
+            <tr><td><code>--date-stamp</code></td><td>off</td><td>Enable retro date stamp overlay.</td></tr>
+            <tr><td><code>--date-source</code></td><td><code>exif</code></td><td><code>exif</code> / <code>created</code> / <code>modified</code> / <code>now</code>.</td></tr>
+            <tr><td><code>--date-format</code></td><td><code>%d/%m/%Y</code></td><td>Python <code>strftime</code> format string.</td></tr>
+            <tr><td><code>--date-text</code></td><td>none</td><td>Fixed custom label overriding automatic date lookup.</td></tr>
+            <tr><td><code>--date-position</code></td><td><code>bottom-right</code></td><td><code>bottom-right</code> / <code>bottom-left</code> / <code>top-right</code> / <code>top-left</code>.</td></tr>
+            <tr><td><code>--date-color</code></td><td><code>#FFB000</code></td><td>Hex text color (classic film-camera amber).</td></tr>
+            <tr><td><code>--quality</code></td><td><code>95</code></td><td>JPEG output quality (<code>1–100</code>).</td></tr>
+            <tr><td><code>--no-sharpen</code></td><td>off</td><td>Disable post-resize compensating <code>UnsharpMask</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Building the Standalone Windows Executable</h2>
+        <pre><code>build_exe.bat</code></pre>
+        <p>Generates <code>dist\SelphyCP720.exe</code> (~20 MB single-file executable via PyInstaller and <code>selphy_gui.spec</code>).</p>
+
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>Printer shows a <code>?</code> icon instead of the photo:</strong> The CP720's legacy hardware decoder requires valid EXIF metadata with an embedded <strong>IFD1 thumbnail</strong>, standard Huffman tables (<code>optimize=False</code>), and <code>4:2:0</code> chroma subsampling (<code>subsampling=2</code>). This tool enforces all three automatically using <code>piexif</code>, but web-downloaded images that never had an EXIF thumbnail should be replaced with original camera/phone photos.</li>
+          <li><strong>Borders get cut off on print:</strong> Double-check that your selected paper size (<code>postcard</code> vs <code>l</code>) matches the paper cassette and that the printer is set to <strong>Bordered</strong> mode.</li>
+          <li><strong>Windows SmartScreen warning:</strong> Click <em>More info → Run anyway</em>, or run directly from source using <code>start.bat</code>.</li>
+        </ul>
+      </article>
+
+      <div id="doc-footer-nav"></div>
+    </main>
+
+    <aside id="docs-toc"></aside>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://sinhsac.github.io/data/projects.js"></script>
+  <script src="https://sinhsac.github.io/assets/guide-shell.js"></script>
+</body>
+</html>
